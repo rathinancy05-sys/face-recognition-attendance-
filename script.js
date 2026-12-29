@@ -549,13 +549,13 @@ function renderStudents() {
         studentTable.appendChild(row);
 
     });
-   if (filteredStudents.length === 0) {
-      studentTable.innerHTML =
-         <tr>
-             <td colspan="3">No matching students found.</td>
-         </tr>
-      ;
-   }
+if (filteredStudents.length === 0) {
+    studentTable.innerHTML = `
+        <tr>
+            <td colspan="3">No matching students found.</td>
+        </tr>
+    `;
+}
 }
 
 function deleteStudent(rollNumber) {
