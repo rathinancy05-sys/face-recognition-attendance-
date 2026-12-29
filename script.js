@@ -82,7 +82,7 @@ async function loadModels() {
 
     recognitionStatus.textContent = "Loading face recognition models...";
 
-    const MODEL_URL = "./models";
+    const MODEL_URL = "https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights";
 
     await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
 
