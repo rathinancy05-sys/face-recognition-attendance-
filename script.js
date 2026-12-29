@@ -490,6 +490,77 @@ function renderAttendance() {
 
 }
 
+/* =====================================
+   STUDENT MANAGEMENT
+===================================== */
+
+function renderStudents() {
+
+    const studentTable = document.getElementById("studentTable");
+
+    studentTable.innerHTML = "";
+
+    if (students.length === 0) {
+        studentTable.innerHTML = `
+            <tr>
+                <td colspan="3">No students registered yet.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    students.forEach(student => {
+
+        const row = document.createElement("tr");
+
+        const rollCell = document.createElement("td");
+        rollCell.textContent = student.rollNumber;
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = student.name;
+
+        const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.type = "button";
+
+        deleteButton.addEventListener("click", function () {
+            deleteStudent(student.rollNumber);
+        });
+
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(rollCell);
+        row.appendChild(nameCell);
+        row.appendChild(actionCell);
+
+        studentTable.appendChild(row);
+
+    });
+}
+
+function deleteStudent(rollNumber) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this student?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    students = students.filter(student =>
+        student.rollNumber !== rollNumber
+    );
+
+    saveStudents();
+
+    updateDashboard();
+
+    alert("Student deleted successfully!");
+
+}
 
 /* =====================================
    UPDATE DASHBOARD
@@ -507,7 +578,10 @@ function updateDashboard() {
 
     todayAttendance.textContent = count;
 
+    renderStudents();
+
 }
+
 
 
 /* =====================================
