@@ -1,0 +1,293 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main Website */
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #dbeafe;
+}
+
+/* Main Container */
+.container {
+    width: 92%;
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+/* Welcome Section */
+.welcome-section {
+    margin-bottom: 25px;
+}
+
+.welcome-section h2 {
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 20px 10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-card h3 {
+    color: #2563eb;
+    font-size: 28px;
+}
+
+.dashboard-card p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* General Sections */
+.section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.section h2 {
+    color: #172554;
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+.section > p {
+    color: #64748b;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* Form Labels */
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Input Fields */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* Consent */
+.consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-weight: normal;
+    font-size: 13px;
+    color: #475569;
+    margin: 18px 0;
+}
+
+.consent-label input {
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+/* Buttons */
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.secondary-btn {
+    background: #475569;
+}
+
+.secondary-btn:hover {
+    background: #334155;
+}
+
+/* Camera */
+.camera-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 15px auto;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4 / 3;
+}
+
+.camera-container video,
+.camera-container canvas {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+}
+
+.camera-container canvas {
+    z-index: 2;
+}
+
+/* Button Group */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Recognition Result */
+.recognition-result {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 18px;
+    border-left: 4px solid #2563eb;
+}
+
+.recognition-result h3 {
+    color: #172554;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.recognition-result p {
+    font-size: 14px;
+}
+
+/* Attendance Table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+    font-size: 13px;
+}
+
+th {
+    background: #172554;
+    color: white;
+    padding: 12px 8px;
+    text-align: left;
+}
+
+td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Footer */
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px 10px;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 480px) {
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .section {
+        padding: 17px;
+    }
+
+    .section h2 {
+        font-size: 19px;
+    }
+
+    .dashboard-card {
+        padding: 16px 5px;
+    }
+
+    .dashboard-card h3 {
+        font-size: 24px;
+    }
+
+    .button-group button {
+        flex: 1;
+    }
+
+    button {
+        width: 100%;
+    }
+}
