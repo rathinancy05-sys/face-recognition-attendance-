@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172554">
+
+    <title>Face Recognition Attendance System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Face recognition library -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <h1>Face Attendance</h1>
+            <p>Face Recognition Based Attendance System</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section class="welcome-section">
+            <h2>Student Attendance Dashboard</h2>
+            <p>Manage student registration and attendance easily.</p>
+
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Total Students</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3 id="todayAttendance">0</h3>
+                    <p>Today's Attendance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Registration -->
+        <section class="section">
+            <h2>Student Registration</h2>
+            <p>Register a student and their face.</p>
+
+            <form id="registrationForm">
+
+                <label for="studentName">Student Name</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter student name"
+                    required
+                >
+
+                <label for="rollNumber">Roll Number</label>
+                <input
+                    type="text"
+                    id="rollNumber"
+                    placeholder="Enter roll number"
+                    required
+                >
+
+                <label class="consent-label">
+                    <input type="checkbox" id="consent" required>
+                    I have obtained the student's consent to capture
+                    and store their face data on this device.
+                </label>
+
+                <button type="submit" id="registerBtn">
+                    Register Student
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Camera and Face Recognition -->
+        <section class="section">
+            <h2>Face Recognition</h2>
+            <p>Start the camera to recognise a registered student.</p>
+
+            <div class="camera-container">
+                <video id="video" autoplay muted playsinline></video>
+                <canvas id="overlay"></canvas>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="startCameraBtn">
+                    Start Camera
+                </button>
+
+                <button type="button" id="stopCameraBtn" class="secondary-btn">
+                    Stop Camera
+                </button>
+            </div>
+
+            <div class="recognition-result">
+                <h3>Recognition Result</h3>
+                <p id="recognitionStatus">Camera not started.</p>
+                <p id="recognizedStudent">No student recognised.</p>
+            </div>
+        </section>
+
+        <!-- Attendance Records -->
+        <section class="section">
+            <h2>Attendance Records</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No.</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTable">
+                        <tr>
+                            <td colspan="5">No attendance records yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" id="exportBtn">
+                Export Attendance CSV
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Face Recognition Based Attendance System</p>
+        <p>Diploma Computer Engineering Project</p>
+    </footer>
+
+</body>
+</html>
