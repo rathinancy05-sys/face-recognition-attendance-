@@ -453,18 +453,28 @@ function renderAttendance() {
 
     attendanceTable.innerHTML = "";
 
-    if (attendance.length === 0) {
+    const dateFilter = document.getElementById(
+        "attendanceDateFilter"
+    );
+
+    const selectedDate = dateFilter ? dateFilter.value : "";
+
+    const filteredAttendance = selectedDate
+        ? attendance.filter(record => record.date === selectedDate)
+        : attendance;
+
+    if (filteredAttendance.length === 0) {
 
         attendanceTable.innerHTML = `
             <tr>
-                <td colspan="5">No attendance records yet.</td>
+                <td colspan="5">No attendance records found.</td>
             </tr>
         `;
 
         return;
     }
 
-    attendance.forEach(record => {
+    filteredAttendance.forEach(record => {
 
         const row = document.createElement("tr");
 
