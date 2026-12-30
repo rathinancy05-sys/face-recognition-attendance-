@@ -688,7 +688,17 @@ exportBtn.addEventListener("click", function () {
 updateDashboard();
 
 renderAttendance();
+document.getElementById("attendanceDateFilter")
+    .addEventListener("change", renderAttendance);
 
+document.getElementById("clearDateFilter")
+    .addEventListener("click", function () {
+
+        document.getElementById("attendanceDateFilter").value = "";
+
+        renderAttendance();
+
+    });
 recognitionStatus.textContent = "Start the camera to begin.";
 document.getElementById("searchStudent").addEventListener("input",  function () {
    renderStudents();
