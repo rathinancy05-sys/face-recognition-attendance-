@@ -500,26 +500,26 @@ function renderStudents() {
 
     studentTable.innerHTML = "";
 
-    if (students.length === 0) {
+    const searchInput = document.getElementById("searchStudent");
+
+    const searchText = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+
+    const filteredStudents = students.filter(student =>
+        student.name.toLowerCase().includes(searchText) ||
+        String(student.rollNumber).toLowerCase().includes(searchText)
+    );
+
+    if (filteredStudents.length === 0) {
         studentTable.innerHTML = `
             <tr>
-                <td colspan="3">No students registered yet.</td>
+                <td colspan="3">No matching students found.</td>
             </tr>
         `;
         return;
     }
 
-    const searchInput =
-    document.getElementById("searchStudent");
-
-    const searchText = searchInput
-       ?
-    searchInput.value.trim().toLowerCase()
-       : "";
-    const filteredStudents = students.filter(student =>
-    student.name.toLowerCase().includes(searchText) ||
-    student.rollNumber.toLowerCase().includes(searchText)
-       );
     filteredStudents.forEach(student => {
 
         const row = document.createElement("tr");
@@ -549,13 +549,7 @@ function renderStudents() {
         studentTable.appendChild(row);
 
     });
-if (filteredStudents.length === 0) {
-    studentTable.innerHTML = `
-        <tr>
-            <td colspan="3">No matching students found.</td>
-        </tr>
-    `;
-}
+
 }
 
 function deleteStudent(rollNumber) {
