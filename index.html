@@ -16,7 +16,34 @@
 </head>
 
 <body>
+<!-- Administrator Login -->
+<section id="adminLogin" class="section">
+    <h2>Administrator Login</h2>
 
+    <form id="adminLoginForm">
+
+        <label for="adminUsername">Username</label>
+        <input
+            type="text"
+            id="adminUsername"
+            placeholder="Enter administrator username"
+            required
+        >
+
+        <label for="adminPassword">Password</label>
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter administrator password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+        <p id="loginMessage"></p>
+
+    </form>
+</section>
     <header class="header">
         <div class="header-content">
             <h1>Face Attendance</h1>
