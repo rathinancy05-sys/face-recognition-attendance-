@@ -291,3 +291,8 @@ footer {
         width: 100%;
     }
 }
+/* Administrator-only sections */
+
+.admin-only {
+    display: none;
+}
