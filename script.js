@@ -715,7 +715,7 @@ const logoutBtn = document.getElementById("logoutBtn");
 function showAdminDashboard() {
 
     document.querySelectorAll(".admin-only").forEach(section => {
-        section.style.display = "";
+        section.style.display = "block";
     });
 
     adminLoginSection.style.display = "none";
