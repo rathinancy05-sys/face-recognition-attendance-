@@ -703,4 +703,71 @@ recognitionStatus.textContent = "Start the camera to begin.";
 document.getElementById("searchStudent").addEventListener("input",  function () {
    renderStudents();
 });
-                                                         
+/* =====================================
+   ADMINISTRATOR LOGIN
+===================================== */
+
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminLoginSection = document.getElementById("adminLogin");
+const loginMessage = document.getElementById("loginMessage");
+const logoutBtn = document.getElementById("logoutBtn");
+
+function showAdminDashboard() {
+
+    document.querySelectorAll(".admin-only").forEach(section => {
+        section.style.display = "";
+    });
+
+    adminLoginSection.style.display = "none";
+    logoutBtn.style.display = "block";
+
+}
+
+function hideAdminDashboard() {
+
+    document.querySelectorAll(".admin-only").forEach(section => {
+        section.style.display = "none";
+    });
+
+    adminLoginSection.style.display = "block";
+    logoutBtn.style.display = "none";
+
+    adminLoginForm.reset();
+    loginMessage.textContent = "";
+
+    stopCamera();
+
+}
+
+adminLoginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("adminUsername").value.trim();
+
+    const password = document.getElementById("adminPassword").value;
+
+    if (username === "admin" && password === "admin123") {
+
+        loginMessage.textContent = "Login successful!";
+
+        showAdminDashboard();
+
+    } else {
+
+        loginMessage.textContent = "Invalid username or password.";
+
+    }
+
+});
+
+logoutBtn.addEventListener("click", function() {
+
+    hideAdminDashboard();
+
+    alert("Administrator logged out successfully.");
+
+});
+
+// Start with administrator sections hidden
+hideAdminDashboard();                                                         
