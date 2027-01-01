@@ -724,6 +724,7 @@ function showAdminDashboard() {
 
     adminLoginSection.style.display = "none";
     logoutBtn.style.display = "block";
+    logoutBtn.style.visibility = "visible";
 
 }
 
