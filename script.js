@@ -714,8 +714,12 @@ const logoutBtn = document.getElementById("logoutBtn");
 
 function showAdminDashboard() {
 
-    document.querySelectorAll(".admin-only").forEach(section => {
-        section.style.display = "block";
+    const adminSections = document.querySelectorAll(".admin-only");
+
+    alert("Administrator sections found: " + adminSections.length);
+
+    adminSections.forEach(section => {
+        section.style.setProperty("display", "block", "important");
     });
 
     adminLoginSection.style.display = "none";
