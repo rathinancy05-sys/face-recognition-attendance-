@@ -716,7 +716,6 @@ function showAdminDashboard() {
 
     const adminSections = document.querySelectorAll(".admin-only");
 
-    alert("Administrator sections found: " + adminSections.length);
 
     adminSections.forEach(section => {
         section.style.setProperty("display", "block", "important");
